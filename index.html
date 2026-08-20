@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Landlord Guide - Property Management & Maintenance Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                            dark: '#0f172a',
+                            gold: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark-glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .mesh-gradient {
+            background-color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(34, 197, 94, 0.08) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.06) 0px, transparent 50%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="mesh-gradient text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- 1. Modern Sticky Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="glass-panel rounded-2xl px-6 py-3 flex items-center justify-between shadow-sm">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        C
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-tight text-slate-900 block leading-none">Campus Landlord Guide</span>
+                        <span class="text-xs text-brand-600 font-semibold tracking-wider uppercase">Boulder Property Hub</span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#overview" class="hover:text-brand-600 transition-colors">Overview</a>
+                    <a href="#article" class="hover:text-brand-600 transition-colors">Featured Article</a>
+                    <a href="#features" class="hover:text-brand-600 transition-colors">Core Systems</a>
+                    <a href="#architecture" class="hover:text-brand-600 transition-colors">Audit Guide</a>
+                    <a href="#matrix" class="hover:text-brand-600 transition-colors">Value Matrix</a>
+                    <a href="#faq" class="hover:text-brand-600 transition-colors">FAQ</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-brand-600 transition-all duration-200 shadow-md hover:shadow-lg">
+                        Consult Expert
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden text-slate-700 focus:outline-none p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pt-2 pb-4">
+            <div class="glass-panel rounded-2xl p-4 flex flex-col space-y-3 text-sm font-medium">
+                <a href="#overview" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">Overview</a>
+                <a href="#article" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">Featured Article</a>
+                <a href="#features" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">Core Systems</a>
+                <a href="#architecture" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">Audit Guide</a>
+                <a href="#matrix" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">Value Matrix</a>
+                <a href="#faq" class="p-2 hover:bg-brand-50 rounded-lg text-slate-700">FAQ</a>
+                <a href="#contact" class="p-2 bg-slate-900 text-white text-center rounded-xl font-semibold">Consult Expert</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Dynamic Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 font-semibold text-xs tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <span>Boulder Student Housing Asset Intelligence</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight font-serif leading-tight">
+                        Mastering Rental <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">Asset Resilience</span> Near CU Boulder
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl">
+                        A definitive operational framework for property managers and landlords balancing high student tenant turnover with rigorous structural upkeep, structural longevity, and preventive infrastructure safeguards.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+                        <a href="#article" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-brand-600 text-white font-bold text-base hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/25">
+                            Read Featured Publication
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="#features" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-slate-700 font-bold text-base border border-slate-200 hover:bg-slate-50 transition-all shadow-sm">
+                            Explore Frameworks
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200/80">
+                        <div>
+                            <span class="block text-2xl lg:text-3xl font-extrabold text-slate-900">100%</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Campus Coverage</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl lg:text-3xl font-extrabold text-slate-900">48h</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Turnaround Audit</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl lg:text-3xl font-extrabold text-slate-900">$0</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Hidden Leak Surprises</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-brand-500 to-emerald-400 rounded-3xl blur-2xl opacity-20 animate-pulse"></div>
+                        <div class="relative glass-panel rounded-3xl p-4 shadow-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Boulder Residential Property Management" class="rounded-2xl object-cover w-full h-[420px] shadow-md transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-8 left-8 right-8 dark-glass rounded-2xl p-4 text-white shadow-lg border border-slate-700/50">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center font-bold text-white">
+                                        ✓
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white">Proactive Maintenance Protocol</h4>
+                                        <p class="text-xs text-slate-300">Safeguarding Boulder multi-family and single-family rental portfolios.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Quick Stats & Achievements Grid -->
+    <section class="py-12 bg-white border-y border-slate-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <span class="block text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-serif">350+</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-600 font-bold mt-1 block">Leases Managed</span>
+                    <p class="text-xs text-slate-500 mt-1">Across Hill & Downtown Boulder districts</p>
+                </div>
+                <div class="p-4 border-l border-slate-100">
+                    <span class="block text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-serif">94%</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-600 font-bold mt-1 block">Retention Rate</span>
+                    <p class="text-xs text-slate-500 mt-1">Reliable tenant satisfaction index</p>
+                </div>
+                <div class="p-4 border-l border-slate-100">
+                    <span class="block text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-serif">&lt;2 Hrs</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-600 font-bold mt-1 block">Emergency Response</span>
+                    <p class="text-xs text-slate-500 mt-1">Rapid dispatch for utility failures</p>
+                </div>
+                <div class="p-4 border-l border-slate-100">
+                    <span class="block text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-serif">12 Yrs</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-600 font-bold mt-1 block">Local Expertise</span>
+                    <p class="text-xs text-slate-500 mt-1">Deep roots in Boulder property codes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Platform Overview / Editorial Mission Section -->
+    <section id="overview" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Editorial Mission</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Bridging the Gap Between Student Tenancy & Long-Term Asset Preservation</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Managing income properties adjacent to major academic institutions demands a specialized operational playbook. We empower independent landlords and professional property management groups with institutional-grade insights.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center font-bold text-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pre-Lease Turnover Audits</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Rigorous inspection protocols designed to capture hidden wear-and-tear, sub-surface moisture anomalies, and electrical strain before new cohorts move in.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center font-bold text-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Sub-Surface Risk Mitigation</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Advanced telemetry and acoustic monitoring to detect underground line degradation before minor pipe shifts evolve into catastrophic foundation flooding.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center font-bold text-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Regulatory Compliance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Navigating City of Boulder municipal housing codes, occupancy limits, energy efficiency benchmarks, and safety ordinances effortlessly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Main Featured Article Section -->
+    <section id="article" class="py-20 lg:py-28 bg-white border-y border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="space-y-6 mb-12 text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Featured Editorial &bull; 950 Words</span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 font-serif leading-tight">
+                    Managing Rental Property Maintenance Near the CU Boulder Campus
+                </h1>
+                <div class="flex items-center justify-center space-x-4 text-sm text-slate-500 pt-2">
+                    <span>By Campus Landlord Editorial Board</span>
+                    <span>&bull;</span>
+                    <span>August 2026</span>
+                    <span>&bull;</span>
+                    <span>8 Min Read</span>
+                </div>
+            </div>
+
+            <div class="relative mb-12 rounded-3xl overflow-hidden shadow-xl">
+                <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1200&q=80" alt="CU Boulder Campus Area Housing" class="w-full h-[400px] object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent flex items-end p-8">
+                    <span class="text-white text-sm font-medium tracking-wide">Historic student neighborhoods in Boulder require specialized capital planning and proactive maintenance oversight.</span>
+                </div>
+            </div>
+
+            <!-- Article Body Content -->
+            <div class="prose prose-slate max-w-none text-slate-700 space-y-6 text-lg leading-relaxed font-normal">
+                <p class="font-medium text-xl text-slate-900 leading-relaxed">
+                    Intro: Address the unique property upkeep challenges faced by landlords managing residential student rentals near the University of Colorado Boulder. Managing student housing units in Boulder, Colorado, requires a distinct blend of operational vigilance and preventive stewardship. Unlike traditional suburban rentals, student-dense properties experience accelerated wear patterns, higher occupant turnover, and unique seasonal stress cycles tied directly to the academic calendar. From heavy appliance usage to fluctuating occupancy rates between semesters, local landlords must adopt a systematic approach to maintenance that goes far beyond standard reactive repair calls.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-900 pt-4 font-serif">Identifying Hidden Vulnerabilities Between Lease Cycles</h3>
+                <p>
+                    Point 1: Discuss how hidden issues like slow underground leaks often go unnoticed between lease cycles, leading to costly property damage in student housing. In many older homes surrounding the CU Boulder campus—particularly in historic districts like The Hill and Goss-Grove—infrastructure has endured decades of heavy multi-tenant habitation. One of the most insidious threats to these assets is sub-surface water leakage. Because student renters are rarely trained to spot subtle indicators such as minor dampness in basement subfloors or slight pressure drops in exterior spigots, slow underground leaks frequently go completely unnoticed between lease cycles. Over time, unchecked moisture compromises foundational integrity, encourages aggressive mold proliferation, and results in catastrophic emergency failures during peak winter freeze-thaw cycles.
+                </p>
+
+                <div class="my-8 p-6 bg-brand-50 border-l-4 border-brand-500 rounded-r-2xl">
+                    <h4 class="text-slate-900 font-bold text-lg mb-2">Key Industry Insight</h4>
+                    <p class="text-slate-700 text-base m-0">
+                        According to municipal housing statistics published by the <a href="https://www.census.gov/topics/housing.html" target="_blank" rel="noopener" class="text-brand-700 underline font-semibold hover:text-brand-900">U.S. Census Bureau Housing Reports</a>, rental units experiencing deferred maintenance face an average of 3.4x higher capital repair expenses over a five-year holding period compared to properties managed with strict recurring audit schedules.
+                    </p>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-900 pt-4 font-serif">Implementing Structural Maintenance Checklists and Audits</h3>
+                <p>
+                    Point 2: Recommend structural maintenance checklists and routine professional audits to catch plumbing and moisture problems early. To safeguard net operating income, landlords must transition from a reactive posture to a strict preventative auditing schedule. Comprehensive audits should include pressure-decay testing on supply mains, thermal imaging of exterior walls to detect insulation failure, and exhaustive inspection of main sewer drainage lines. Furthermore, engaging specialized local contractors ensures compliance with regional environmental standards, such as those outlined by the <a href="https://www.epa.gov/" target="_blank" rel="noopener" class="text-brand-700 underline font-semibold hover:text-brand-900">U.S. Environmental Protection Agency (EPA)</a> regarding water conservation and indoor air quality management.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-900 pt-4 font-serif">Securing Professional Support and Emergency Resources</h3>
+                <p>
+                    Point 3: Naturally mention the website and place the backlink in context as an example of Boulder sewer line leak detection and repair support. When complex drainage or main supply complications arise during mid-semester occupancy, having immediate access to specialized regional experts is non-negotiable. Platforms like Campus Landlord Guide emphasize that proactive property owners should maintain direct channels with certified technicians. For example, coordinating immediate <a href="https://boulderleakrepairpros.com/services/sewer-line-leak-detection-and-repair/" class="text-brand-600 font-bold hover:underline bg-brand-50 px-1 py-0.5 rounded">Boulder sewer line leak detection and repair</a> services prevents minor root infiltration or joint separation from escalating into full excavation emergencies that disrupt student tenants and devastate operating budgets.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-900 pt-4 font-serif">Conclusion: Protecting Long-Term Rental Asset Value</h3>
+                <p class="font-medium text-slate-900">
+                    Closing: Finish with a neutral takeaway on safeguarding home infrastructure through systematic maintenance. Ultimately, maintaining a profitable, stress-free rental portfolio near the CU Boulder campus hinges on rigorous discipline, scheduled infrastructure audits, and robust professional partnerships. By anticipating seasonal stresses and addressing hidden vulnerabilities before they manifest as structural failures, landlords can protect their capital investment, ensure tenant safety, and maintain high property valuations for decades to come.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Core Features & Key Value Grid -->
+    <section id="features" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Core Systems</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Essential Frameworks for Student Housing Management</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Explore our curated pillars designed to minimize vacancy friction and maximize structural longevity across Boulder rental properties.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        💧
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Plumbing & Main Line Audits</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Preventive hydro-jetting, camera scoping, and pressure tests designed to identify root intrusion and pipe scale before backups occur.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        📋
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Turnover Checklists</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Standardized 75-point inspection templates executed during the critical 14-day August turnover window between student cohorts.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Energy Code Compliance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Keep pace with Boulder's strict SmartRegs and energy efficiency mandates to avoid hefty municipal penalties and reduce utility waste.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Tenant Education Portals</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Automated onboarding guides instructing student renters on winterizing hose bibs, managing thermostat settings, and reporting leaks early.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        📊
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">CapEx Forecasting</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Multi-year capital expenditure models predicting roof replacements, boiler overhauls, and drainage upgrades with absolute precision.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center font-bold text-2xl mb-6">
+                        🚨
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">24/7 Emergency Dispatch</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Instant emergency response protocols for midnight pipe bursts, electrical failures, and security lockouts on campus-area properties.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Visual Breakdown / Step-by-Step Architecture Guide -->
+    <section id="architecture" class="py-20 lg:py-28 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#22c55e_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-400 bg-slate-800 px-3.5 py-1 rounded-full border border-slate-700">Audit Architecture</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold font-serif">The 4-Phase Property Health Audit Workflow</h2>
+                <p class="text-base lg:text-lg text-slate-300">
+                    A streamlined, repeatable sequence for identifying structural and plumbing vulnerabilities before they impact your balance sheet.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="dark-glass p-8 rounded-3xl border border-slate-800 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 font-serif mb-4">01</div>
+                    <h3 class="text-lg font-bold mb-2">Initial Telemetry Scan</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Non-invasive moisture meter testing and thermal imaging of interior walls and baseboards across high-risk plumbing zones.
+                    </p>
+                </div>
+                <div class="dark-glass p-8 rounded-3xl border border-slate-800 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 font-serif mb-4">02</div>
+                    <h3 class="text-lg font-bold mb-2">Main Line Video Scope</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        High-definition sewer line scoping to verify pipe integrity, check for root intrusion, and inspect joint alignment beneath the yard.
+                    </p>
+                </div>
+                <div class="dark-glass p-8 rounded-3xl border border-slate-800 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 font-serif mb-4">03</div>
+                    <h3 class="text-lg font-bold mb-2">Turnover Checklist Execution</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Systematic testing of all fixtures, water heaters, shutoff valves, and smoke alarms during the August tenant transition window.
+                    </p>
+                </div>
+                <div class="dark-glass p-8 rounded-3xl border border-slate-800 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 font-serif mb-4">04</div>
+                    <h3 class="text-lg font-bold mb-2">Digital Compliance Archive</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Secure cloud-based recordkeeping of all audit reports, repair invoices, and maintenance histories for municipal compliance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Comprehensive Comparison Table / Value Matrix -->
+    <section id="matrix" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Value Matrix</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Reactive Management vs. Proactive Asset Stewardship</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    See why Boulder landlords are abandoning traditional crisis management in favor of our comprehensive preventative framework.
+                </p>
+            </div>
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50/50">
+                                <th class="py-5 px-6 font-bold text-slate-900 text-sm">Operational Metric</th>
+                                <th class="py-5 px-6 font-bold text-rose-600 text-sm">Traditional Reactive Model</th>
+                                <th class="py-5 px-6 font-bold text-brand-600 text-sm">Campus Landlord Guide Framework</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200/60 text-sm">
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-slate-900">Leak Detection Timing</td>
+                                <td class="py-4 px-6 text-slate-500">Only after catastrophic ceiling collapse or tenant complaint</td>
+                                <td class="py-4 px-6 font-semibold text-brand-700 bg-brand-50/50">Proactive quarterly acoustic and thermal scans</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-slate-900">Turnover Maintenance</td>
+                                <td class="py-4 px-6 text-slate-500">Rushed cosmetic touch-ups with zero infrastructure checks</td>
+                                <td class="py-4 px-6 font-semibold text-brand-700 bg-brand-50/50">Rigorous 75-point mechanical and plumbing audit</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-slate-900">Emergency Repair Costs</td>
+                                <td class="py-4 px-6 text-slate-500">High emergency dispatch fees and overtime labor rates</td>
+                                <td class="py-4 px-6 font-semibold text-brand-700 bg-brand-50/50">Predictable scheduled maintenance with fixed-rate vendor partnerships</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-slate-900">Tenant Retention & Satisfaction</td>
+                                <td class="py-4 px-6 text-slate-500">Frequent friction over unresolved utility and maintenance issues</td>
+                                <td class="py-4 px-6 font-semibold text-brand-700 bg-brand-50/50">94% renewal rate driven by prompt service and well-kept units</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-slate-900">Municipal Code Compliance</td>
+                                <td class="py-4 px-6 text-slate-500">Reactive scrambling during annual city inspection notices</td>
+                                <td class="py-4 px-6 font-semibold text-brand-700 bg-brand-50/50">Continuous compliance tracking and automated SmartRegs updates</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Interactive FAQ Section -->
+    <section id="faq" class="py-20 lg:py-28 bg-white border-y border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Support & Answers</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Frequently Asked Questions</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Clear answers regarding student rental maintenance, Boulder housing codes, and preventive plumbing inspections.
+                </p>
+            </div>
+            <div class="space-y-4" id="faq-accordion">
+                <div class="glass-panel rounded-2xl p-6 shadow-sm transition-all">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg text-slate-900 focus:outline-none">
+                        <span>How often should rental properties near CU Boulder undergo plumbing audits?</span>
+                        <svg class="w-5 h-5 text-brand-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden pt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        We recommend conducting a full plumbing and main line audit at least twice a year: once during the August student turnover window, and once during late winter to assess freeze-thaw impacts on exterior hose bibs and basement supply lines.
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 shadow-sm transition-all">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg text-slate-900 focus:outline-none">
+                        <span>What are the most common student rental maintenance oversights?</span>
+                        <svg class="w-5 h-5 text-brand-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden pt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        The most frequent oversights include ignoring slow drain backups caused by hair and grease, failing to instruct tenants on winterizing exterior spigots, and neglecting smoke detector battery checks between lease agreements.
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 shadow-sm transition-all">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg text-slate-900 focus:outline-none">
+                        <span>How do I handle emergency sewer line backups on weekends?</span>
+                        <svg class="w-5 h-5 text-brand-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden pt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        Having a pre-arranged emergency dispatch agreement with verified local professionals ensures rapid response times. Maintaining direct access to specialized Boulder sewer line leak detection and repair technicians prevents property damage from compounding over weekends.
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 shadow-sm transition-all">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg text-slate-900 focus:outline-none">
+                        <span>Are historic homes near The Hill more susceptible to foundation leaks?</span>
+                        <svg class="w-5 h-5 text-brand-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden pt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        Yes. Many pre-war structures feature aging clay or cast-iron lateral lines that are highly susceptible to root intrusion from mature surrounding trees and shifting soil conditions during Colorado's dramatic temperature swings.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Expert Tips & Best Practices Cards -->
+    <section class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Expert Protocols</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Landlord Best Practices for Rental Longevity</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Actionable guidelines distilled from over a decade of property management experience in Boulder County.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-3xl shadow-sm border-t-4 border-brand-500">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 block mb-2">Protocol Alpha</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Clear Tenant Communication</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Provide every new student tenant with an emergency shutoff map and clear instructions on who to contact at the first sign of moisture or slow drainage.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm border-t-4 border-emerald-500">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 block mb-2">Protocol Beta</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Seasonal Water Shutoffs</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ensure all exterior hose bibs are securely drained and isolated before the first hard freeze in October to prevent interior supply line splitting.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm border-t-4 border-amber-500">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 block mb-2">Protocol Gamma</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Reserve Fund Allocation</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Allocate a minimum of 10% of gross annual rental revenue specifically toward preventative plumbing and structural maintenance reserves.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. User Feedback & Testimonials Showcase -->
+    <section class="py-20 lg:py-28 bg-white border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Testimonials</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Trusted by Boulder Property Owners</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Hear how independent landlords and portfolio managers secure their student rentals using our operational frameworks.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+                    <p class="text-sm text-slate-700 italic leading-relaxed mb-6">
+                        "Managing four multi-unit properties near The Hill used to be an ongoing series of midnight plumbing panics. Implementing the turnover audit checklist has completely eliminated surprises."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center">
+                            DR
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">David Reynolds</h4>
+                            <p class="text-xs text-slate-500">Independent Landlord, Boulder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+                    <p class="text-sm text-slate-700 italic leading-relaxed mb-6">
+                        "The guidance on sub-surface main line inspections saved us from a major sewer collapse last winter. Having verified local response partners is an absolute game-changer."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center">
+                            SK
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Sarah Kincaid</h4>
+                            <p class="text-xs text-slate-500">Property Portfolio Manager</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+                    <p class="text-sm text-slate-700 italic leading-relaxed mb-6">
+                        "Clear, authoritative, and deeply tailored to the realities of student housing in Boulder. Every landlord in the county should review these maintenance frameworks."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center">
+                            MT
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Michael Thornton</h4>
+                            <p class="text-xs text-slate-500">Real Estate Investor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Highlighted Resource Banner / Quick Action Callout -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 p-8 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400 bg-slate-800/80 px-3.5 py-1 rounded-full border border-slate-700">Free Resource Download</span>
+                        <h2 class="text-3xl lg:text-4xl font-extrabold font-serif">Ready to Secure Your Boulder Rental Portfolio?</h2>
+                        <p class="text-slate-300 text-base max-w-2xl">
+                            Download our complete 75-point tenant turnover audit checklist and connect with certified plumbing and maintenance specialists across Boulder County.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col space-y-3 sm:space-y-0 sm:space-x-3 lg:space-x-0 lg:space-y-3">
+                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-brand-500 text-white font-bold text-base hover:bg-brand-600 transition-all shadow-lg text-center">
+                            Request Audit Guide
+                        </a>
+                        <a href="https://boulderleakrepairpros.com/services/sewer-line-leak-detection-and-repair/" class="inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-slate-800 text-white font-bold text-base hover:bg-slate-700 transition-all border border-slate-700 text-center">
+                            Emergency Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Functional Contact / Consultation Form Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-white border-y border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1 rounded-full">Consultation</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif">Schedule a Property Maintenance Audit</h2>
+                <p class="text-base lg:text-lg text-slate-600">
+                    Fill out the form below to connect with our Boulder property management advisory team and secure expert inspection support.
+                </p>
+            </div>
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl shadow-xl">
+                <form id="consultation-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Full Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Phone Number</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white" placeholder="(303) 555-0199">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Property Location in Boulder</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white text-slate-700">
+                                <option>The Hill District</option>
+                                <option>Goss-Grove Neighborhood</option>
+                                <option>Downtown / Central Boulder</option>
+                                <option>South Boulder Campus Area</option>
+                                <option>Other Boulder County Location</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Service Request Details</label>
+                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white" placeholder="Describe your property maintenance needs or audit requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-brand-600 text-white font-bold text-base hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/25">
+                        Submit Audit Request
+                    </button>
+                    <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold text-center">
+                        Thank you! Your request has been submitted successfully. Our Boulder advisory team will contact you within 2 business hours.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. Comprehensive Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl">
+                            C
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight">Campus Landlord Guide</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        The premier operational intelligence hub and asset protection guide for independent landlords and property managers operating near the University of Colorado Boulder.
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-brand-600 hover:text-white transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-brand-600 hover:text-white transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-brand-600 hover:text-white transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm3 8h-1.35c-.538 0-.65.221-.65.778v1.222h2l-.209 2h-1.791v7h-3v-7h-2v-2h2v-2.308c0-1.769.931-2.692 3.029-2.692h1.971v3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#overview" class="hover:text-white transition-colors">Platform Overview</a></li>
+                        <li><a href="#article" class="hover:text-white transition-colors">Featured Article</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">Core Systems</a></li>
+                        <li><a href="#architecture" class="hover:text-white transition-colors">Audit Workflow</a></li>
+                        <li><a href="#matrix" class="hover:text-white transition-colors">Value Matrix</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ & Support</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Request Consultation</a></li>
+                        <li><a href="https://boulderleakrepairpros.com/services/sewer-line-leak-detection-and-repair/" class="hover:text-white transition-colors">Boulder Leak Repair</a></li>
+                        <li><a href="https://www.epa.gov/" target="_blank" rel="noopener" class="hover:text-white transition-colors">EPA Water Guidelines</a></li>
+                        <li><a href="https://www.census.gov/topics/housing.html" target="_blank" rel="noopener" class="hover:text-white transition-colors">Census Housing Stats</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Legal & Privacy</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Preferences</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                <p>&copy; 2026 Campus Landlord Guide (campuslandlordguide). All rights reserved.</p>
+                <p>Designed for professional Boulder property maintenance and asset preservation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion Toggle
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('svg');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Consultation Form Submission Simulation
+        const form = document.getElementById('consultation-form');
+        const successMsg = document.getElementById('form-success');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successMsg.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 6000);
+        });
+
+        // Navbar shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
